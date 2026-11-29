@@ -19,6 +19,12 @@ The package exports `pascal()`, which includes both completion sources,
 units), `localCompletionSource` (the names declared in the file), `snippets`
 and `parser`.
 
+## Install
+
+```
+npm install @exercism/codemirror-lang-pascal
+```
+
 The rest of this README is upstream's.
 
 ## @codincod/codemirror-lang-pascal
@@ -118,9 +124,8 @@ PascalABC.NET keeps a directory of compiler error tests beside its samples. Set
 those aside, along with Free Pascal's must-not-compile tests, and 95.70% of the
 remaining 35653 files parse.
 
-The extensions counted are `.pas`, `.pp`, `.inc`, `.dpr`, `.lpr` and `.dpk`,
-which is what `lezer-survey` knows Pascal by and needs no flag to use. An
-include file is a piece of a unit rather than a unit, and Free Pascal writes
+The extensions counted are `.pas`, `.pp`, `.inc`, `.dpr`, `.lpr` and `.dpk`.
+An include file is a piece of a unit rather than a unit, and Free Pascal writes
 6752 of them; a Delphi package is a file Delphi compiles. Both are the language
 and both are counted.
 
@@ -134,8 +139,8 @@ that names what it belongs to, and the Oxygene namespace header, and getting
 Puppet, Terraform, ppremake and a suite of files written to be rejected out of
 the corpus, `.pp` being an extension four languages answer to.
 
-The corpus does not ship with this package. Every project in it has its own
-licence, so `npm run corpus` takes the path to your own copy.
+The corpus does not ship with this package, because every project in it has its
+own licence.
 
 ## What a tokenizer has to settle
 
@@ -205,3 +210,11 @@ expression, a nullable `T?` and parameterless lambdas each collide with
 something Object Pascal writes, and Object Pascal is what the grammar is for. A
 tuple type and an enumeration are the same brackets around the same names; a
 nullable type and the conditional expression are the same question mark.
+
+## Building and testing
+
+```
+npm install   # installs the dependencies and builds the package into dist/
+npm run build # generates the parser and builds the package again
+npm test      # builds, then runs the tests
+```
