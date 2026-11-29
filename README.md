@@ -1,50 +1,25 @@
 # @exercism/codemirror-lang-pascal
 
-This is Exercism's fork of
-[@codincod/codemirror-lang-pascal](https://codeberg.org/reeven/codemirror-lang-pascal),
-written by CodinCod. Exercism uses it for Delphi Pascal and Free Pascal in the
-editor on [exercism.org](https://exercism.org). Our changes are on the
-`main` branch.
-
-The fork adds completion for the names declared in the file, each offered where
-it is in scope, and for the members of a class or record after a dot. It also
-adds snippets and more SysUtils, StrUtils and Math routines, and turns
-completion off inside strings and comments. The grammar also reads Free Pascal's
-empty array `()`, an array of one record, and the shift operators `<<` and
-`>>`. A directive such as `inline` that follows a top-level header attaches to
-that header.
-
-The package exports `pascal()`, which includes both completion sources,
-`pascalLanguage`, `pascalCompletion` (keywords, snippets, types, routines and
-units), `localCompletionSource` (the names declared in the file), `snippets`
-and `parser`.
-
-## Install
-
-```
-npm install @exercism/codemirror-lang-pascal
-```
-
-The rest of this README is upstream's.
-
-## @codincod/codemirror-lang-pascal
-
-[ [**CHANGELOG**](https://codeberg.org/reeven/codemirror-lang-pascal/src/branch/master/CHANGELOG.md) ]
+[ [**CHANGELOG**](CHANGELOG.md) ]
 
 This package implements Pascal language support for the
 [CodeMirror](https://codemirror.net/) code editor, using a
 [Lezer](https://lezer.codemirror.net/) grammar written for this package.
+Exercism uses it in the Delphi Pascal and Free Pascal editors on
+[exercism.org](https://exercism.org).
 
 No Lezer grammar for Pascal existed before this one. A Pascal file in a
 CodeMirror 6 editor was read by the stream mode carried over from CodeMirror 5,
 which recognises keywords, strings, numbers and comments, and has no tree to
 fold, indent or navigate by.
 
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
+This code is released under an [MIT license](LICENSE).
 
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-pascal/src/branch/master/LICENSE).
+## Install
+
+```
+npm install @exercism/codemirror-lang-pascal
+```
 
 ## Usage
 
@@ -85,6 +60,18 @@ end.
 })
 ```
 
+## Completion
+
+Completion offers keywords, snippets, types, routines and units, including
+SysUtils, StrUtils and Math routines. It also offers the names declared in the
+file, each where it is in scope, and the members of a class or record after a
+dot. It offers nothing inside strings and comments.
+
+The package exports `pascal()`, which includes both completion sources,
+`pascalLanguage`, `pascalCompletion` (keywords, snippets, types, routines and
+units), `localCompletionSource` (the names declared in the file), `snippets`
+and `parser`.
+
 ## Coverage
 
 Object Pascal as Free Pascal and Delphi compile it. Units, programs, libraries
@@ -92,7 +79,10 @@ and packages; classes, records, interfaces, helpers and metaclasses; properties
 with their specifiers; generics on both the Delphi spelling and the Free Pascal
 one; variant records; procedural types; RTTI attributes; the whole directive
 vocabulary; inline variables; anonymous methods; assembler blocks; and every
-number and string spelling the two compilers accept.
+number and string spelling the two compilers accept. The grammar also
+reads Free Pascal's empty array `()`, an array of one record, and the shift operators `<<`
+and `>>`. A directive such as `inline` that follows a top-level header attaches
+to that header.
 
 Three other dialects are read as far as they go without costing Object Pascal
 anything. PascalABC.NET has `match`, `yield`, ranges as values, type classes and
@@ -217,3 +207,8 @@ npm install   # installs the dependencies and builds the package into dist/
 npm run build # regenerates the parser, then rebuilds the package
 npm test      # builds the package, then runs the tests
 ```
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
