@@ -139,8 +139,7 @@ that names what it belongs to, and the Oxygene namespace header, and getting
 Puppet, Terraform, ppremake and a suite of files written to be rejected out of
 the corpus, `.pp` being an extension four languages answer to.
 
-The corpus does not ship with this package, because every project in it has its
-own licence.
+Every project in the corpus has its own licence, so the corpus is kept out of this package.
 
 ## What a tokenizer has to settle
 
@@ -215,6 +214,6 @@ nullable type and the conditional expression are the same question mark.
 
 ```
 npm install   # installs the dependencies and builds the package into dist/
-npm run build # generates the parser and builds the package again
-npm test      # builds, then runs the tests
+npm run build # regenerates the parser, then rebuilds the package
+npm test      # builds the package, then runs the tests
 ```
