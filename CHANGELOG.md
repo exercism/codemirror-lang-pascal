@@ -1,6 +1,9 @@
-## Unreleased (Exercism fork)
+## 1.0.0
 
-Published as `@exercism/codemirror-lang-pascal`.
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-pascal`. It adds completion of the names in scope and
+of class and record members after a dot, snippets and more standard library
+routines, and reads a few more Free Pascal forms.
 
 ### New features
 
