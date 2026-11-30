@@ -1,3 +1,7 @@
+## 1.0.2
+
+A word is completed on the line above a statement that starts with a keyword, such as `if`.
+
 ## 1.0.1
 
 The README is restructured. This release is the first published from GitHub Actions, with npm provenance.

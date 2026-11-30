@@ -180,3 +180,29 @@ test("an exception handler names its exception", () => {
 test("names match whatever their case", () => {
   offers(at("@2", "maxs|"), "MaxSides")
 })
+
+test("a word on the line above a statement that starts with a keyword is completed", () => {
+  const program = (next: string) => `program Report;
+
+procedure Show(Count: Integer);
+var
+  Written: Integer;
+begin
+  Wri|
+  ${next}
+end;
+
+begin
+  Show(1);
+end.
+`
+  for (const next of [
+    "if Count > 1 then\n    Count := 0;", "for Written := 1 to 3 do\n    Count := Written;",
+    "while Count > 1 do\n    Dec(Count);", "case Count of\n    1: Count := 2;\n  end;"
+  ]) offers(program(next), "WriteLn", "Written", "Count", "while")
+})
+
+test("a label is a new name, so nothing is offered while it is typed", () => {
+  omits("program p;\nbegin\n  wri|: x := 1;\nend.", "WriteLn", "while")
+  omits("program p;\nbegin\n  goto wri|;\nend.", "WriteLn", "while")
+})

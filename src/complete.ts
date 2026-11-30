@@ -142,10 +142,23 @@ const dontComplete = [
   "DefName", "TypeDefName", "LabelName", "EnumMember", "MethodName", "PropertyName"
 ]
 
-const fromList = ifNotIn(
-  dontComplete,
-  completeFromList([...snippets, ...keywords, ...directives, ...constants, ...types, ...builtins, ...units])
+// A word with no `;` after it is read as a label when the next line starts
+// with a keyword such as `if`. A label that is really being written has a `:`
+// straight after it.
+function isUnfinishedStatement(node: SyntaxNode) {
+  const label = node.name == "LabelName" ? node : node.parent
+  return label?.name == "LabelName" && label.parent?.name == "LabelledStatement" &&
+    (label.nextSibling?.name != ":" || !!label.lastChild?.type.isError)
+}
+
+const everywhere = completeFromList(
+  [...snippets, ...keywords, ...directives, ...constants, ...types, ...builtins, ...units]
 )
+const outsideNames = ifNotIn(dontComplete, everywhere)
+
+const fromList: CompletionSource = context =>
+  isUnfinishedStatement(syntaxTree(context.state).resolveInner(context.pos, -1))
+    ? everywhere(context) : outsideNames(context)
 
 /// Keywords, snippets, the predefined types, the common RTL and SysUtils
 /// routines, and the common units. Nothing is offered inside strings and
@@ -476,7 +489,8 @@ export const localCompletionSource: CompletionSource = context => {
   const member = completeMember(context, names, inner)
   if (member) return member.options.length ? member : null
   if (context.matchBefore(/\.\s*\w*$/)) return null
-  if (dontComplete.indexOf(inner.name) > -1 || dontComplete.indexOf(inner.parent?.name ?? "") > -1) return null
+  if (!isUnfinishedStatement(inner) &&
+      (dontComplete.indexOf(inner.name) > -1 || dontComplete.indexOf(inner.parent?.name ?? "") > -1)) return null
 
   const word = context.matchBefore(/[a-zA-Z_]\w*$/)
   if (!word && !context.explicit) return null
